@@ -202,10 +202,14 @@ kbd{font:600 .74rem/1 var(--sans);border:1px solid var(--rule-2);border-bottom-w
 /* ---------- calculator ---------- */
 .tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule-2);background:var(--sheet);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:500;color:var(--ink-2);cursor:pointer;flex:none;transition:border-color .15s,color .15s}
 .tool-btn:hover,.tool-btn[aria-expanded="true"]{border-color:var(--ink-2);color:var(--ink)}
-.calc{position:fixed;z-index:25;top:72px;right:max(20px,calc((100vw - 1320px)/2 + 20px));width:276px;background:var(--sheet);border:1px solid var(--rule-2);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px 12px;animation:pop .24s var(--ease)}
+.calc{position:fixed;z-index:25;top:72px;right:max(20px,calc((100vw - 1320px)/2 + 20px));width:276px;background:var(--sheet);border:1px solid var(--rule-2);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px 12px;animation:pop .24s var(--ease);transition:opacity .2s}
+.calc.dim:not(:hover):not(:focus-within){opacity:.5}
 .calc[hidden]{display:none}
 @keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.985)}}
-.calc-head{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;font-weight:500;color:var(--muted);padding:0 2px 8px}
+.calc-head{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:500;color:var(--muted);padding:0 2px 8px;margin:-10px -12px 0;padding:10px 14px 8px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.calc-head svg.i{width:14px;height:14px}
+.calc.dragging .calc-head{cursor:grabbing}
+.calc-x{margin-left:auto!important}
 .calc-x{border:0;background:none;padding:4px;margin:-4px;border-radius:6px;color:var(--muted);cursor:pointer;display:grid}
 .calc-x:hover{color:var(--ink)}
 .calc-x svg.i{width:16px;height:16px}
@@ -236,6 +240,7 @@ kbd{font:600 .74rem/1 var(--sans);border:1px solid var(--rule-2);border-bottom-w
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
   <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="3"/></symbol>
   <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
 </svg>
 
@@ -251,7 +256,7 @@ kbd{font:600 .74rem/1 var(--sans);border:1px solid var(--rule-2);border-bottom-w
 </header>
 
 <section class="calc" id="calc" role="dialog" aria-label="Calculator" hidden>
-  <div class="calc-head">Calculator<button class="calc-x" id="calcClose" aria-label="Close calculator"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="calc-head" id="calcHead" title="Drag to move"><svg class="i"><use href="#i-grip"/></svg>Calculator<button class="calc-x" id="calcClose" aria-label="Close calculator"><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="calc-screen"><div class="calc-prev" id="calcPrev"></div><input class="calc-in" id="calcIn" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Expression"><div class="calc-out" id="calcOut" aria-live="polite"></div></div>
   <div class="calc-pad"><button tabindex="-1" data-k="C" class="fn" aria-label="Clear">C</button><button tabindex="-1" data-k="(" class="fn">(</button><button tabindex="-1" data-k=")" class="fn">)</button><button tabindex="-1" data-k="÷" class="op" aria-label="Divide">÷</button><button tabindex="-1" data-k="7">7</button><button tabindex="-1" data-k="8">8</button><button tabindex="-1" data-k="9">9</button><button tabindex="-1" data-k="×" class="op" aria-label="Multiply">×</button><button tabindex="-1" data-k="4">4</button><button tabindex="-1" data-k="5">5</button><button tabindex="-1" data-k="6">6</button><button tabindex="-1" data-k="−" class="op" aria-label="Minus">−</button><button tabindex="-1" data-k="1">1</button><button tabindex="-1" data-k="2">2</button><button tabindex="-1" data-k="3">3</button><button tabindex="-1" data-k="+" class="op" aria-label="Plus">+</button><button tabindex="-1" data-k="0">0</button><button tabindex="-1" data-k=".">.</button><button tabindex="-1" data-k="back" class="fn" aria-label="Delete">⌫</button><button tabindex="-1" data-k="=" class="eq" aria-label="Equals">=</button></div>
 </section>
@@ -494,7 +499,8 @@ function calcKey(k) {
 }
 const calcOpen = () => !$("#calc").hidden;
 function toggleCalc(open) {
-  $("#calc").hidden = !open; $("#calcBtn").setAttribute("aria-expanded", open);
+  $("#calc").hidden = !open; $("#calcBtn").setAttribute("aria-expanded", open); $("#calc").classList.remove("dim");
+  if (open && calcEl.style.left) calcPlace(parseFloat(calcEl.style.left), parseFloat(calcEl.style.top));
   if (open && matchMedia("(pointer:fine)").matches) calcIn.focus();
   if (!open && document.activeElement && document.activeElement.closest("#calc")) $("#calcBtn").focus();
 }
@@ -504,6 +510,24 @@ calcIn.addEventListener("input", () => {
   calcIn.setSelectionRange(a, a); calcPreview();
 });
 calcIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); calcEquals(); } });
+/* drag by the header; fade when the click lands elsewhere */
+const calcEl = $("#calc");
+function calcPlace(x, y) {
+  const r = calcEl.getBoundingClientRect();
+  calcEl.style.left = Math.min(Math.max(0, x), innerWidth - r.width) + "px";
+  calcEl.style.top = Math.min(Math.max(0, y), innerHeight - r.height) + "px";
+}
+$("#calcHead").addEventListener("pointerdown", e => {
+  if (e.button || e.target.closest("button")) return;
+  const r = calcEl.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, head = e.currentTarget;
+  Object.assign(calcEl.style, {width: r.width + "px", right: "auto", bottom: "auto"});
+  calcEl.classList.add("dragging"); head.setPointerCapture(e.pointerId);
+  const move = ev => calcPlace(ev.clientX - dx, ev.clientY - dy);
+  const up = () => { calcEl.classList.remove("dragging"); head.removeEventListener("pointermove", move); head.removeEventListener("pointerup", up); head.removeEventListener("pointercancel", up); };
+  head.addEventListener("pointermove", move); head.addEventListener("pointerup", up); head.addEventListener("pointercancel", up);
+});
+addEventListener("resize", () => { if (calcEl.style.left && !calcEl.hidden) calcPlace(parseFloat(calcEl.style.left), parseFloat(calcEl.style.top)); });
+document.addEventListener("pointerdown", e => calcEl.classList.toggle("dim", !e.target.closest("#calc, #calcBtn")), true);
 $("#calc").addEventListener("mousedown", e => { if (e.target.closest("[data-k]")) e.preventDefault(); }); // keep the caret in the input
 
 function closeRail() { if (!document.body.classList.contains("rail-open")) return; document.body.classList.remove("rail-open"); $("#menuBtn").setAttribute("aria-expanded", "false"); }
