@@ -199,8 +199,32 @@ kbd{font:600 .74rem/1 var(--sans);border:1px solid var(--rule-2);border-bottom-w
   .hint{display:none}
   .summary{padding:30px 18px}
 }
+/* ---------- calculator ---------- */
+.tool-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule-2);background:var(--sheet);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:500;color:var(--ink-2);cursor:pointer;flex:none;transition:border-color .15s,color .15s}
+.tool-btn:hover,.tool-btn[aria-expanded="true"]{border-color:var(--ink-2);color:var(--ink)}
+.calc{position:fixed;z-index:25;top:72px;right:max(20px,calc((100vw - 1320px)/2 + 20px));width:276px;background:var(--sheet);border:1px solid var(--rule-2);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px 12px;animation:pop .24s var(--ease)}
+.calc[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+.calc-head{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;font-weight:500;color:var(--muted);padding:0 2px 8px}
+.calc-x{border:0;background:none;padding:4px;margin:-4px;border-radius:6px;color:var(--muted);cursor:pointer;display:grid}
+.calc-x:hover{color:var(--ink)}
+.calc-x svg.i{width:16px;height:16px}
+.calc-screen{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:7px 10px 6px;margin-bottom:10px;text-align:right;font-variant-numeric:tabular-nums}
+.calc-prev,.calc-out{min-height:1.3em;font-size:.8rem;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calc-out{color:var(--ink-2)}
+.calc-out.err{color:var(--bad)}
+.calc-in{width:100%;border:0;background:none;outline:0;text-align:right;font:500 1.5rem/1.3 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);padding:0}
+.calc-pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calc-pad button{height:42px;border:1px solid var(--rule);background:var(--paper);border-radius:9px;font-size:1.02rem;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums;touch-action:manipulation;transition:background .12s,border-color .12s}
+.calc-pad button:hover{border-color:var(--rule-2);background:var(--sheet)}
+.calc-pad button:active{transform:translateY(1px)}
+.calc-pad .op{color:var(--accent)}
+.calc-pad .fn{color:var(--muted)}
+.calc-pad .eq{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.calc-pad .eq:hover{background:color-mix(in srgb,var(--accent) 86%,var(--ink));border-color:transparent}
+@media (max-width:640px){.calc{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));right:10px;left:10px;width:auto}}
 @media (max-width:1000px){.stats .hide-s{display:none}}
-@media (max-width:520px){.brand,.switch span,.stats .stat-good{display:none}.switch button{padding:5px 10px}.stats{gap:14px}}
+@media (max-width:520px){.brand,.switch span,.stats .stat-good{display:none}.switch button{padding:5px 10px}.stats{gap:14px}.tool-btn span{display:none}.tool-btn{padding:7px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -211,6 +235,7 @@ kbd{font:600 .74rem/1 var(--sans);border:1px solid var(--rule-2);border-bottom-w
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></symbol>
   <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></symbol>
 </svg>
 
@@ -220,9 +245,16 @@ kbd{font:600 .74rem/1 var(--sans);border:1px solid var(--rule-2);border-bottom-w
     <div class="brand">Economics Tutorial Quiz<small>Parts 4–9</small></div>
     <div class="switch" role="group" aria-label="Quiz length"><button data-mode="full">Full <span>280</span></button><button data-mode="short">Condensed <span>84</span></button></div>
     <div class="stats" id="stats"></div>
+    <button class="tool-btn" id="calcBtn" aria-controls="calc" aria-expanded="false" aria-label="Calculator"><svg class="i"><use href="#i-calc"/></svg><span>Calculator</span></button>
   </div>
   <div class="meter"><i id="meter"></i></div>
 </header>
+
+<section class="calc" id="calc" role="dialog" aria-label="Calculator" hidden>
+  <div class="calc-head">Calculator<button class="calc-x" id="calcClose" aria-label="Close calculator"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="calc-screen"><div class="calc-prev" id="calcPrev"></div><input class="calc-in" id="calcIn" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Expression"><div class="calc-out" id="calcOut" aria-live="polite"></div></div>
+  <div class="calc-pad"><button tabindex="-1" data-k="C" class="fn" aria-label="Clear">C</button><button tabindex="-1" data-k="(" class="fn">(</button><button tabindex="-1" data-k=")" class="fn">)</button><button tabindex="-1" data-k="÷" class="op" aria-label="Divide">÷</button><button tabindex="-1" data-k="7">7</button><button tabindex="-1" data-k="8">8</button><button tabindex="-1" data-k="9">9</button><button tabindex="-1" data-k="×" class="op" aria-label="Multiply">×</button><button tabindex="-1" data-k="4">4</button><button tabindex="-1" data-k="5">5</button><button tabindex="-1" data-k="6">6</button><button tabindex="-1" data-k="−" class="op" aria-label="Minus">−</button><button tabindex="-1" data-k="1">1</button><button tabindex="-1" data-k="2">2</button><button tabindex="-1" data-k="3">3</button><button tabindex="-1" data-k="+" class="op" aria-label="Plus">+</button><button tabindex="-1" data-k="0">0</button><button tabindex="-1" data-k=".">.</button><button tabindex="-1" data-k="back" class="fn" aria-label="Delete">⌫</button><button tabindex="-1" data-k="=" class="eq" aria-label="Equals">=</button></div>
+</section>
 
 <div class="app">
   <nav class="rail" id="rail" aria-label="Sections"></nav>
@@ -422,11 +454,64 @@ function startQueue(list) {
 }
 
 function openRail() { document.body.classList.add("rail-open"); $("#menuBtn").setAttribute("aria-expanded", "true"); const c = $(".sec[aria-current]"); if (c) c.focus(); }
+/* calculator: + − × ÷ ^ % and brackets, parsed without eval */
+function calcEval(src) {
+  const s = src.replace(/×|x|X|\*/g, "*").replace(/÷|\//g, "/").replace(/[−–]/g, "-").replace(/[,\s]/g, "");
+  let i = 0;
+  const expr = () => { let v = term(); while (s[i] === "+" || s[i] === "-") { const o = s[i++], r = term(); v = o === "+" ? v + r : v - r; } return v; };
+  const term = () => { let v = unary(); while (s[i] === "*" || s[i] === "/") { const o = s[i++], r = unary(); v = o === "*" ? v * r : v / r; } return v; };
+  const unary = () => s[i] === "-" ? (i++, -unary()) : s[i] === "+" ? (i++, unary()) : power();
+  const power = () => { const b = post(); return s[i] === "^" ? (i++, Math.pow(b, unary())) : b; };
+  const post = () => { let v = atom(); while (s[i] === "%") { i++; v /= 100; } return v; };
+  const atom = () => {
+    if (s[i] === "(") { i++; const v = expr(); if (s[i] === ")") i++; else if (i < s.length) throw 0; return v; }
+    const m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return +m[0];
+  };
+  const v = expr();
+  if (i !== s.length || !isFinite(v)) throw 0;
+  return v;
+}
+const calcFmt = v => String(+v.toPrecision(12)).replace("-", "−");
+const calcIn = $("#calcIn");
+function calcPreview() {
+  const s = calcIn.value, out = $("#calcOut");
+  out.classList.remove("err"); out.textContent = "";
+  if (!/[-+×÷*/^%()−]/.test(s.replace(/^[−-]/, ""))) return;
+  try { out.textContent = "= " + calcFmt(calcEval(s)); } catch (e) {}
+}
+function calcEquals() {
+  const s = calcIn.value.trim(); if (!s) return;
+  try { const v = calcEval(s); $("#calcPrev").textContent = s + " ="; calcIn.value = calcFmt(v); $("#calcOut").textContent = ""; }
+  catch (e) { const out = $("#calcOut"); out.textContent = "Can't calculate that"; out.classList.add("err"); }
+}
+function calcKey(k) {
+  const a = calcIn.selectionStart ?? calcIn.value.length, b = calcIn.selectionEnd ?? a;
+  if (k === "C") { calcIn.value = ""; $("#calcPrev").textContent = ""; }
+  else if (k === "=") return calcEquals();
+  else if (k === "back") { if (a !== b) calcIn.setRangeText("", a, b, "end"); else if (a) calcIn.setRangeText("", a - 1, a, "end"); }
+  else calcIn.setRangeText(k, a, b, "end");
+  calcPreview();
+}
+const calcOpen = () => !$("#calc").hidden;
+function toggleCalc(open) {
+  $("#calc").hidden = !open; $("#calcBtn").setAttribute("aria-expanded", open);
+  if (open && matchMedia("(pointer:fine)").matches) calcIn.focus();
+  if (!open && document.activeElement && document.activeElement.closest("#calc")) $("#calcBtn").focus();
+}
+calcIn.addEventListener("input", () => {
+  const a = calcIn.selectionStart; // swap typed * / - for the display symbols; same length keeps the caret put
+  calcIn.value = calcIn.value.replace(/\*/g, "×").replace(/\//g, "÷").replace(/-/g, "−");
+  calcIn.setSelectionRange(a, a); calcPreview();
+});
+calcIn.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); calcEquals(); } });
+$("#calc").addEventListener("mousedown", e => { if (e.target.closest("[data-k]")) e.preventDefault(); }); // keep the caret in the input
+
 function closeRail() { if (!document.body.classList.contains("rail-open")) return; document.body.classList.remove("rail-open"); $("#menuBtn").setAttribute("aria-expanded", "false"); }
 
 document.addEventListener("click", e => {
   const t = e.target.closest("button");
   if (!t) { if (document.body.classList.contains("rail-open") && !e.target.closest(".rail")) closeRail(); return; }
+  if (t.dataset.k) return calcKey(t.dataset.k);
   if (t.dataset.opt) return answer(t.dataset.opt);
   if (t.dataset.mode) { if (t.dataset.mode !== mode) { closeRail(); setMode(t.dataset.mode, true); window.scrollTo({top:0, behavior:"smooth"}); } return; }
   if (t.dataset.go !== undefined) { const i = +t.dataset.go; if (st.queue && !st.queue.includes(i)) st.queue = null; return go(i); }
@@ -434,6 +519,8 @@ document.addEventListener("click", e => {
   switch (t.id) {
     case "next": return next();
     case "prev": { const p = prevIndex(); if (p !== null) go(p); return; }
+    case "calcBtn": return toggleCalc(!calcOpen());
+    case "calcClose": return toggleCalc(false);
     case "menuBtn": return document.body.classList.contains("rail-open") ? closeRail() : openRail();
     case "retry": { const w = Q.map((q, i) => i).filter(i => res(i) === "no"); closeRail(); return startQueue(w); }
     case "exitQueue": st.queue = null; save(); return renderQuestion(true);
@@ -443,7 +530,8 @@ document.addEventListener("click", e => {
 
 document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === "Escape") return closeRail();
+  if (e.key === "Escape") return calcOpen() ? toggleCalc(false) : closeRail();
+  if (e.target.closest && e.target.closest("#calc")) return;
   const tag = (e.target.tagName || "").toLowerCase();
   if (tag === "input" || tag === "textarea") return;
   const k = e.key.toUpperCase(), n = "12345".indexOf(e.key);
