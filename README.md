@@ -1,6 +1,6 @@
 # Economics Tutorial Quiz
 
-An unofficial, interactive practice quiz for introductory microeconomics. It covers six chapters of Parkin, *Microeconomics: Canada in the Global Environment* (12e):
+An unofficial, interactive practice quiz for introductory microeconomics.
 
 | Part | Chapter |
 |---|---|
@@ -15,7 +15,7 @@ An unofficial, interactive practice quiz for introductory microeconomics. It cov
 
 ## ⚠️ Disclaimer: read this first
 
-- **This is not an official or credible source.** It is a personal study tool made by a student. It is not affiliated with, endorsed by, or reviewed by Pearson, the textbook authors, or any university, college, or instructor.
+- **This is not an official or credible source.** It is a personal study tool made by me. It is not affiliated with, endorsed by, or reviewed by textbook authors, or any university, college, or instructor.
 - **Answers may be wrong.** The answers follow the answer keys in the original practice sets. Most explanations were rewritten for clarity, and some were written from scratch. Always check against your own textbook, lecture notes, and instructor.
 - **For educational, non-commercial use only.** Nothing here is sold, and nothing here should be used for graded work.
 - **Respect your course's academic-integrity rules.** Use this to practise, not to complete assessed work.
@@ -34,6 +34,6 @@ An unofficial, interactive practice quiz for introductory microeconomics. It cov
 
 There is no tracking, no analytics, no accounts, and no server. Your progress is saved only in your own browser (`localStorage`). The page loads two fonts from Google Fonts; nothing else is requested.
 
-## Run it locally
+## You can Run it locally!!!!!!!!
 
 It is a single file. Download `index.html` and open it in any browser.
