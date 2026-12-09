@@ -27,6 +27,7 @@ An unofficial, interactive practice quiz for introductory microeconomics.
 - **Instant feedback.** Each answer is marked straight away. A wrong answer shows what you picked, the correct answer, and why.
 - **Figures and tables** from the practice sets appear next to the questions that need them.
 - **Section summaries and a "Retry my mistakes" round.**
+- **Study guide** (`guide.html`): plain-language notes for Government Actions, Monopoly and Oligopoly, with live diagrams, worked examples from the practice sets, and links straight to the matching quiz questions.
 - **Built-in calculator** in the header (supports + − × ÷, brackets, `^` and `%`). Drag it by its top bar to move it; it turns see-through when you click elsewhere.
 - **Keyboard controls:** `A`–`E` or `1`–`5` to answer, `Enter` or `→` for the next question, `←` to go back.
 - Works on phones and has a dark mode.

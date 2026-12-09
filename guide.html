@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micro Study Guide</title>
+<meta name="description" content="Plain-language study guide for government actions in markets, monopoly and oligopoly, with live supply and demand diagrams, worked examples from the practice sets, and links to practice questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, exact, a good textbook's chapter summary
+   IDEA the supply-and-demand diagram on a lecture board: every topic is a curve that moves
+   PICTURE a live market diagram at the top that shades surplus and deadweight loss as you move a policy
+   COLOUR white paper, ink, demand blue and supply red as in every textbook, gold for deadweight loss, teal for money to or from government
+   TYPE Literata for headings and reading, Inter for numbers and controls
+   LAYOUT deep-blue band holding the title and the lab; below, chapters with text left and a diagram right, stacked on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#15171b,#e8eaee);--ink2:light-dark(#4b505a,#a9b0bc);
+--rule:light-dark(#e2e4e9,#272c34);--panel:light-dark(#f4f6f9,#161a20);
+--band:light-dark(#0e2a5e,#0a1a38);--bandink:#f3f6fc;
+--d:light-dark(#1b5fd0,#78a6ff);--s:light-dark(#c9381f,#ff8064);--atc:light-dark(#8a5a00,#e3b553);--tl:light-dark(#0a7b74,#3cc9c0);--gold:#e8a800;
+--cs:color-mix(in srgb,var(--d) 17%,transparent);--ps:color-mix(in srgb,var(--s) 17%,transparent);
+--rev:color-mix(in srgb,var(--tl) 24%,transparent);--dwl:color-mix(in srgb,var(--gold) 62%,transparent);--loss:color-mix(in srgb,var(--s) 38%,transparent)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.back{display:inline-block;color:var(--bandink);opacity:.85;text-decoration:none;font-size:15px;margin-bottom:14px}
+.back:hover{opacity:1;text-decoration:underline}
+.one{font-size:18px;line-height:1.5;margin:0 0 12px}
+.fx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:500 14px Inter,sans-serif}
+.fx span{background:var(--panel);border:1px solid var(--rule);border-radius:99px;padding:5px 12px}
+.ex{background:color-mix(in srgb,var(--tl) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--tl) 30%,transparent);border-radius:10px;padding:12px 14px;margin:14px 0;font-size:16px;line-height:1.55}
+.ex b:first-child{display:block;font:600 14px Inter,sans-serif;color:var(--tl);margin-bottom:2px}
+.prac{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font:500 14px Inter,sans-serif;color:var(--ink2)}
+.prac a{color:var(--d);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:7px 12px;min-height:36px}
+.prac a:hover{border-color:var(--d)}
+.topic ul ul{margin:6px 0 0}
+h1,h2,h3{font-weight:700;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+h2{font-size:clamp(30px,4vw,42px)}
+h3{font-size:24px;margin-bottom:8px}
+p{margin:0 0 12px}
+b,strong{font-weight:600}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ui,button,input,table,.fig text{font-family:Inter,system-ui,sans-serif}
+.hero{background:var(--band);color:var(--bandink);padding-bottom:clamp(28px,4vw,48px)}
+.hero .lede{max-width:64ch;font-size:18px;color:color-mix(in srgb,var(--bandink) 82%,transparent);margin:14px 0 26px}
+.lab{background:var(--bg);color:var(--ink);border-radius:14px;padding:16px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:8px 22px;box-shadow:0 18px 40px -24px #000}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp span{color:var(--ink2);margin-right:2px}
+.chip{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:99px;padding:8px 13px;font-size:14px;cursor:pointer;min-height:38px}
+.chip:hover{border-color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--d);outline-offset:2px}
+.fig{position:relative;min-height:400px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fig .axt{fill:var(--ink2);font-size:12.5px}
+.ax{stroke:var(--ink);stroke-width:1.2}
+.gd{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 4;opacity:.8}
+.ln{fill:none;stroke-width:2.6;stroke-linecap:round}
+.l-d{stroke:var(--d)}.l-s{stroke:var(--s)}.l-atc{stroke:var(--atc)}.l-pol{stroke:var(--ink);stroke-width:2}
+.dash{stroke-dasharray:8 6}
+.t-d{fill:var(--d)!important}.t-s{fill:var(--s)!important}.t-atc{fill:var(--atc)!important}
+.a-cs{fill:var(--cs)}.a-ps{fill:var(--ps)}.a-rev{fill:var(--rev)}.a-dwl{fill:var(--dwl)}.a-loss{fill:var(--loss)}
+.dot{fill:var(--ink)}.eq{fill:var(--bg);stroke:var(--ink);stroke-width:1.6}
+.side{display:flex;flex-direction:column;gap:12px;font-size:15px;padding-top:6px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--d)}
+input[type=range]{width:100%;height:44px;accent-color:var(--d);margin:0}
+.seg{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:6px}
+.seg button{flex:1;border:0;background:var(--panel);color:var(--ink);padding:10px 6px;font-size:14px;cursor:pointer;min-height:44px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.read{display:grid;gap:2px;margin:0;border-top:1px solid var(--rule);padding-top:8px}
+.read div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0}
+.read b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:3px}
+.sw.cs{background:var(--cs);border:1px solid var(--d)}.sw.ps{background:var(--ps);border:1px solid var(--s)}.sw.rev{background:var(--rev);border:1px solid var(--tl)}.sw.dwl{background:var(--dwl);border:1px solid var(--gold)}.sw.loss{background:var(--loss);border:1px solid var(--s)}
+.note{font-family:Literata,serif;font-size:15.5px;line-height:1.5;background:var(--panel);border-radius:10px;padding:10px 12px;margin:0}
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px);font:500 15px Inter,sans-serif}
+nav.toc a{color:var(--ink);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav.toc a:hover{border-color:var(--d)}
+@media(max-width:899px){nav.toc{position:static}}
+.chap{border-bottom:1px solid var(--rule)}
+.chap>.wrap>p.intro{max-width:68ch;color:var(--ink2);font-size:18px;margin:12px 0 8px}
+.topic{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;padding-top:40px;align-items:start}
+.topic.solo{grid-template-columns:minmax(0,1fr)}
+.topic .txt{max-width:68ch}
+.topic ul{padding-left:20px;margin:0 0 12px}
+.topic li{margin-bottom:6px}
+figure{margin:0}
+.mini{position:sticky;top:76px;background:var(--panel);border-radius:12px;padding:12px 12px 10px}
+.mini .fig{min-height:290px}
+.mini .fig text{stroke:var(--panel)}
+figcaption{font-size:15px;color:var(--ink2);line-height:1.45;margin-top:6px}
+.try{font:600 14px Inter,sans-serif;color:var(--d);background:none;border:1px solid var(--rule);border-radius:99px;padding:8px 14px;margin-top:8px;cursor:pointer;min-height:40px}
+.try:hover{border-color:var(--d)}
+.key{background:var(--panel);border-left:3px solid var(--d);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--ink2)}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 40px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:start;margin-top:8px}
+.pm td,.pm th{text-align:center;vertical-align:middle}
+.pm td{padding:10px 6px}
+.pm .cell{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+.pm input{width:64px;font:16px Inter,sans-serif;padding:6px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);text-align:center}
+.pm input.ba{border-color:var(--d);box-shadow:inset 0 -3px 0 var(--d)}
+.pm input.bb{border-color:var(--s);box-shadow:inset 0 -3px 0 var(--s)}
+.pm td.nash{background:color-mix(in srgb,var(--gold) 22%,transparent);outline:2px solid var(--gold);outline-offset:-2px}
+.pm small{display:block;font-size:12.5px;color:var(--ink2);margin-top:4px;min-height:1.2em}
+.pm .pa{color:var(--d)}.pm .pb{color:var(--s)}
+.out p{margin:0 0 8px}
+.traps{columns:2 340px;column-gap:44px;padding-left:20px}
+.traps li{break-inside:avoid;margin-bottom:10px}
+footer{color:var(--ink2);font-size:15px}
+@media(max-width:1000px){.game{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}.fig{min-height:330px}.topic{grid-template-columns:minmax(0,1fr);gap:18px}.mini{position:static}}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 5px}.pm input{width:52px}.lab{padding:12px}}
+</style>
+</head>
+<body>
+<header class="band hero" id="lab">
+ <div class="wrap">
+  <a class="back ui" href="index.html">← Back to the quiz</a>
+  <h1>Government in markets, monopoly and oligopoly</h1>
+  <p class="lede">Most of these chapters come down to one idea. A market works best where demand meets supply. Ceilings, floors, taxes, quotas, subsidies and monopoly all move the quantity away from that point. The <b>gold triangle</b> shows the value that gets lost. Pick a case below and move the slider.</p>
+  <div class="lab">
+   <div class="chips ui" id="chips">
+    <div class="grp"><span>Chapter 6</span></div>
+    <div class="grp"><span>Chapter 12</span></div>
+   </div>
+   <div class="fig"><svg id="labfig" role="img" aria-label="Live market diagram"></svg></div>
+   <div class="side ui">
+    <div class="ctl" id="sl"><label for="amt"><span id="sllab"></span><output id="slval"></output></label><input type="range" id="amt"></div>
+    <div class="ctl" id="tg"><label><span id="tglab"></span></label><div class="seg" id="seg"></div></div>
+    <div class="read" id="read"></div>
+    <p class="note" id="note"></p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Chapters"><div class="wrap"><a href="#gov">Government actions</a><a href="#monopoly">Monopoly</a><a href="#oligopoly">Oligopoly</a><a href="#cheat">Formulas and traps</a></div></nav>
+
+<main>
+<section class="band chap" id="gov"><div class="wrap">
+ <h2>Government actions in markets</h2>
+ <p class="intro">Chapter 6, practice set Part 4. For every policy, ask three things: does the price go up or down, does the quantity go up or down, and is there a deadweight loss?</p>
+
+ <div class="topic" id="ceiling">
+  <div class="txt">
+   <h3>Rent ceilings (price ceilings)</h3>
+   <p class="one">A ceiling set <b>below</b> the equilibrium price causes a shortage. A ceiling set <b>above</b> it does nothing.</p>
+   <div class="fx"><span>Rent <b>held down</b></span><span>Quantity <b>↓</b></span><span>Shortage</span><span>Deadweight loss</span></div>
+   <ul>
+    <li>A <b>price ceiling</b> is the highest price allowed by law. For housing it's called a <b>rent ceiling</b>.</li>
+    <li>Below equilibrium, landlords offer fewer apartments than renters want. That gap is the <b>shortage</b>.</li>
+    <li>Since the price can't ration housing, other things do:
+     <ul>
+      <li><b>Search activity</b>: time spent looking for someone to do business with.</li>
+      <li><b>Black markets</b>: illegal deals above the ceiling.</li>
+      <li><b>Lotteries</b>, <b>first-come, first-served</b> (waiting lists), and <b>discrimination</b>.</li>
+     </ul></li>
+    <li><b>Top black-market price</b>: find the quantity supplied at the ceiling, then go up to the demand curve.</li>
+    <li>It's <b>inefficient</b>: fewer apartments are rented than the efficient amount, so there is a deadweight loss. The <b>closer</b> the ceiling is to equilibrium, the <b>smaller</b> the loss.</li>
+    <li><b>Fairness</b>: the "fair rules" view says it's unfair because it blocks voluntary trades. The "fair results" view wants housing to go to the poorest, but a ceiling hands it out by luck or queueing instead.</li>
+   </ul>
+   <div class="ex"><b>From the practice set</b> (Part 4, Figure 6.1.1). With a $150 ceiling, landlords supply 1,500 rooms. Demand shows renters would pay $200 for the 1,500th room, so $200 is the top black-market rent. In Table 6.1.1 a $600 ceiling sits above the $400 equilibrium, so nothing changes.</div>
+   <p class="prac">Practise: <a href="index.html#6.1-1">all of 6.1</a><a href="index.html#6.1-3">black-market price</a><a href="index.html#6.1-5">ceiling above equilibrium</a></p>
+  </div>
+  <figure class="mini"><div class="fig"><svg data-mode="ceiling" role="img" aria-label="A rent ceiling below equilibrium creates a shortage and a deadweight loss"></svg></div>
+   <figcaption>Ceiling $40, equilibrium $60. Supplied 20, wanted 60: a shortage of 40. The 20th apartment could go for $80 on the black market.</figcaption><button class="try" data-lab="ceiling">Move it in the lab</button></figure>
+ </div>
+
+ <div class="topic" id="minwage">
+  <div class="txt">
+   <h3>Minimum wage (price floors)</h3>
+   <p class="one">A floor set <b>above</b> the equilibrium price causes a surplus. In the labour market that surplus is unemployment.</p>
+   <div class="fx"><span>Wage <b>held up</b></span><span>Hours hired <b>↓</b></span><span>Unemployment</span><span>Deadweight loss</span></div>
+   <ul>
+    <li>A <b>price floor</b> is the lowest price allowed by law. In the labour market it's the <b>minimum wage</b>.</li>
+    <li>Set <b>below</b> the equilibrium wage, it does nothing and creates no unemployment.</li>
+    <li>Set above it, firms hire fewer hours and more people want to work. <b>Unemployment = hours supplied − hours demanded</b> at the minimum wage.</li>
+    <li>At the hours actually hired, the value of one more hour to firms is higher than its cost to workers (<b>MSB &gt; MSC</b>). That's inefficient, with a deadweight loss.</li>
+    <li>The bigger the gap between the minimum wage and equilibrium, the bigger the loss.</li>
+    <li>If labour demand rises enough, the unemployment can disappear.</li>
+    <li>"A minimum wage is a fair wage" is an opinion, not something the model shows.</li>
+    <li>A floor on a good, such as corn, works the same way: a surplus and a deadweight loss.</li>
+   </ul>
+   <div class="ex"><b>From the practice set</b> (Part 4, Table 6.2.1). At a $16 minimum, 400 hours are demanded and 800 supplied, so 400 hours are unemployed. A new restaurant adds 400 hours of demand at every wage. Now 800 are demanded at $16, and the unemployment is gone.</div>
+   <p class="prac">Practise: <a href="index.html#6.2-1">all of 6.2</a><a href="index.html#6.2-2">floor below equilibrium</a><a href="index.html#6.2-4">demand rises</a></p>
+  </div>
+  <figure class="mini"><div class="fig"><svg data-mode="floor" role="img" aria-label="A minimum wage above equilibrium creates unemployment and a deadweight loss"></svg></div>
+   <figcaption>Minimum wage $80, equilibrium $60. Firms hire 20 hours, workers offer 60: 40 hours unemployed.</figcaption><button class="try" data-lab="floor">Move it in the lab</button></figure>
+ </div>
+
+ <div class="topic" id="tax">
+  <div class="txt">
+   <h3>Taxes</h3>
+   <p class="one">A tax raises the price buyers pay, lowers the price sellers keep, and cuts the quantity sold. <b>The less elastic side pays more of it.</b></p>
+   <div class="fx"><span>Buyers' price <b>↑</b></span><span>Sellers' price <b>↓</b></span><span>Quantity <b>↓</b></span><span>Deadweight loss</span></div>
+   <ul>
+    <li><b>Tax incidence</b> means how the tax is split between buyers and sellers.</li>
+    <li>A tax on sellers moves supply <b>up</b> by the tax. A tax on buyers moves demand <b>down</b> by the tax. The result is the same either way.</li>
+    <li>New quantity: where the vertical gap between demand and supply equals the tax.</li>
+    <li><b>Buyers' share</b> = new buyers' price − old price. <b>Sellers' share</b> = old price − what sellers now keep. The two shares add up to the tax.</li>
+    <li><b>Revenue = tax × the new (smaller) quantity.</b></li>
+   </ul>
+   <div class="scroll"><table>
+    <thead><tr><th>If…</th><th>Who pays the tax</th></tr></thead>
+    <tbody>
+     <tr><td>Demand is perfectly inelastic (vertical)</td><td>Buyers pay all of it</td></tr>
+     <tr><td>Demand is perfectly elastic (flat)</td><td>Sellers pay all of it. The price doesn't change.</td></tr>
+     <tr><td>Supply is perfectly inelastic</td><td>Sellers pay all of it</td></tr>
+     <tr><td>Supply is perfectly elastic</td><td>Buyers pay all of it</td></tr>
+    </tbody></table></div>
+   <ul style="margin-top:12px">
+    <li>Governments like taxing goods with <b>inelastic demand</b>: people keep buying, so revenue is high and the deadweight loss is small.</li>
+    <li>Fairness ideas: the <b>benefits principle</b> (those who benefit pay) and the <b>ability-to-pay principle</b>, with <b>horizontal equity</b> (same ability, same tax) and <b>vertical equity</b> (more ability, more tax).</li>
+   </ul>
+   <div class="ex"><b>From the practice set</b> (Part 4, Figure 6.3.1). The buyers' price goes from $6.00 to $6.60, so buyers pay $0.60 of the $1 tax and sellers pay $0.40. In Table 6.3.1 a $2 tax moves buyers to $7 and sellers to $5 from $6, so each side pays $1.</div>
+   <p class="prac">Practise: <a href="index.html#6.3-1">all of 6.3</a><a href="index.html#6.3-4">tax revenue</a><a href="index.html#6.3-7">elasticity</a></p>
+  </div>
+  <figure class="mini"><div class="fig"><svg data-mode="tax" role="img" aria-label="A tax creates a wedge between the buyers' price and the sellers' price"></svg></div>
+   <figcaption>A $20 tax: buyers pay $70, sellers keep $50, so each side pays $10. Revenue is $20 × 30 = $600 (teal).</figcaption><button class="try" data-lab="tax">Change elasticity in the lab</button></figure>
+ </div>
+
+ <div class="topic" id="quota">
+  <div class="txt">
+   <h3>Quotas and subsidies</h3>
+   <p class="one">A quota makes too little. A subsidy makes too much. Both create a deadweight loss.</p>
+   <div class="scroll"><table>
+    <thead><tr><th></th><th>Production quota</th><th>Subsidy</th></tr></thead>
+    <tbody>
+     <tr><td>What it is</td><td>A legal maximum on how much can be produced</td><td>A payment from the government to producers</td></tr>
+     <tr><td>Price</td><td><b>Rises</b></td><td><b>Falls</b></td></tr>
+     <tr><td>Quantity</td><td>Falls</td><td>Rises</td></tr>
+     <tr><td>Producers' marginal cost</td><td><b>Falls</b></td><td><b>Rises</b></td></tr>
+     <tr><td>At the new quantity</td><td>MSB &gt; MSC: underproduction</td><td>MSC &gt; MSB: overproduction</td></tr>
+     <tr><td>Other effects</td><td>Each farmer wants to cheat and produce more</td><td>Farmers' income rises; taxpayers pay the bill</td></tr>
+    </tbody></table></div>
+   <ul style="margin-top:12px">
+    <li>Quota: read the price off <b>demand</b> at the quota quantity, and the marginal cost off <b>supply</b>.</li>
+    <li>Subsidy: supply moves down by the subsidy. Farmers get the market price <b>plus</b> the subsidy.</li>
+   </ul>
+   <div class="ex"><b>From the practice set</b> (Part 4, Table 6.4.1). A rice quota of 2,000 boxes: buyers pay $1.60 a box (demand at 2,000), but marginal cost is only $1.30 (supply at 2,000).</div>
+   <p class="prac">Practise: <a href="index.html#6.4-1">all of 6.4</a><a href="index.html#6.4-6">rice quota</a><a href="index.html#6.4-9">tomato subsidy</a></p>
+  </div>
+  <figure class="mini"><div class="fig"><svg data-mode="quota" role="img" aria-label="A quota below equilibrium raises the price and lowers marginal cost"></svg></div>
+   <figcaption>Quota of 20: the price jumps to $80 while marginal cost is only $40. That $40 gap is why there's a deadweight loss.</figcaption><button class="try" data-lab="subsidy">See a subsidy in the lab</button></figure>
+ </div>
+
+ <div class="topic" id="illegal">
+  <div class="txt">
+   <h3>Illegal goods</h3>
+   <p class="one">Punish sellers and the price goes up. Punish buyers and the price goes down. Either way the quantity falls.</p>
+   <ul>
+    <li><b>Penalty on sellers</b>: supply moves up by the penalty. Price ↑, quantity ↓.</li>
+    <li><b>Penalty on buyers</b>: demand moves down by the penalty. Price ↓, quantity ↓. Buyers' real cost is the price plus the penalty.</li>
+    <li><b>Penalties on both</b>: quantity falls the most. If sellers' penalty is bigger, price rises; if buyers' is bigger, price falls.</li>
+    <li>Penalties cut quantity most when demand or supply is <b>elastic</b>.</li>
+    <li><b>Legalize and tax instead?</b> A tax brings in <b>revenue</b>, but a very high tax leads to tax evasion. Prohibition brings in nothing, but it <b>sends a signal</b> that might change what people want.</li>
+   </ul>
+   <div class="ex"><b>From the practice set</b> (Part 4, Table 6.5.1). The market starts at $8 and 400 units. A $2 cost on sellers means 300 units now need $9 instead of $7. At $9 buyers want 300, so the new outcome is $9 and 300 units.</div>
+   <p class="prac">Practise: <a href="index.html#6.5-1">all of 6.5</a><a href="index.html#6.5-4">penalty table</a><a href="index.html#6.5-7">which penalty is bigger</a></p>
+  </div>
+  <figure class="mini"><div class="fig"><svg data-mode="illegal" role="img" aria-label="Penalties on sellers shift supply up, raising price and cutting quantity"></svg></div>
+   <figcaption>A $20 penalty on sellers: price $60 → $70, quantity 40 → 30. Try buyers or both in the lab.</figcaption><button class="try" data-lab="illegal">Try buyers and both</button></figure>
+ </div>
+</div></section>
+
+<section class="band chap" id="monopoly"><div class="wrap">
+ <h2>Monopoly</h2>
+ <p class="intro">Chapter 12, practice set Part 8. One seller, no close substitutes, and a barrier that keeps others out. Compared with competition, a monopoly makes less and charges more.</p>
+
+ <div class="topic solo" id="mono-arise">
+  <div class="cols2">
+   <div>
+    <h3>How a monopoly happens</h3>
+    <p class="one">You need both: <b>no close substitutes</b> and <b>barriers to entry</b>.</p>
+    <ul>
+     <li><b>Natural barrier</b>: one firm can supply the whole market more cheaply than two or more. That's a <b>natural monopoly</b>. Its long-run average cost curve slopes <b>down</b> across the whole market.</li>
+     <li><b>Ownership barrier</b>: one firm owns a key resource.</li>
+     <li><b>Legal barriers</b> make a <b>legal monopoly</b>: a <b>public franchise</b> (exclusive right to supply, like Canada Post's letters), a <b>government licence</b>, a <b>patent</b> or a <b>copyright</b>.</li>
+    </ul>
+    <p class="prac">Practise: <a href="index.html#12.1-1">all of 12.1</a><a href="index.html#12.1-9">spot the monopoly</a></p>
+   </div>
+   <div>
+    <h3>What limits a monopoly</h3>
+    <p class="one">It faces the whole market's demand curve: <b>to sell more, it has to cut its price.</b></p>
+    <ul>
+     <li><b>Single-price monopoly</b>: charges every customer the same price.</li>
+     <li><b>Price-discriminating monopoly</b>: charges different prices to different customers or for different units, to make <b>more profit</b>.</li>
+     <li>Barriers stop new firms coming in, so a monopoly <b>can keep making economic profit</b> in the long run.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+
+ <div class="topic" id="mono-price">
+  <div class="txt">
+   <h3>How a monopoly picks its output and price</h3>
+   <p class="one"><b>Make the amount where MR = MC, then charge the highest price demand allows for that amount.</b></p>
+   <ul>
+    <li><b>Marginal revenue (MR) is less than price.</b> To sell one more unit, the monopoly cuts the price on <b>every</b> unit, not just the last one.</li>
+    <li>With a straight demand line, MR starts at the same point but is <b>twice as steep</b>.</li>
+    <li>MR &gt; 0: demand is <b>elastic</b>. MR = 0: <b>unit elastic</b>, and total revenue is at its peak. MR &lt; 0: <b>inelastic</b>. A monopoly never chooses the inelastic part.</li>
+    <li><b>Profit = (price − ATC) × quantity.</b></li>
+    <li>If MC &gt; MR, it's making too much: cut output and raise the price.</li>
+   </ul>
+   <div class="ex"><b>From the practice set</b> (Part 8, 12.2). Cutting the price from $7 to $6 to sell 8 units instead of 7 changes revenue from $49 to $48, so MR = −$1. In Figure 12.2.2, MR = MC at 3 units, demand gives $6, ATC is $4, so profit = ($6 − $4) × 3 = $6.</div>
+   <p class="prac">Practise: <a href="index.html#12.2-1">all of 12.2</a><a href="index.html#12.2-5">read a monopoly graph</a><a href="index.html#12.2-9">Grannie's cakes</a></p>
+  </div>
+  <figure class="mini"><div class="fig"><svg data-mode="monopoly" role="img" aria-label="Monopoly produces where MR equals MC and prices off the demand curve"></svg></div>
+   <figcaption>MC = $20. MR = MC at 40 units, and demand says 40 units sell for $60. Competition would make 80 at $20.</figcaption><button class="try" data-lab="monopoly">Move MC in the lab</button></figure>
+ </div>
+
+ <div class="topic solo" id="mono-vs">
+  <div class="cols2">
+   <div>
+    <h3>Monopoly vs competition</h3>
+    <p class="one">A monopoly makes <b>less</b>, charges <b>more</b>, and creates a <b>deadweight loss</b>.</p>
+    <ul>
+     <li>Both choose output where MR = MC. The difference: for a competitive firm MR = price; for a monopoly MR &lt; price.</li>
+     <li>Price &gt; MC, so people would pay more for another unit than it costs to make. That's inefficient.</li>
+     <li>Consumer surplus shrinks. Some goes to the monopoly as profit (just a transfer). The rest is the deadweight loss.</li>
+     <li>Possible upsides: more <b>innovation</b> (why patents exist) and <b>economies of scale and scope</b>.</li>
+    </ul>
+    <p class="prac">Practise: <a href="index.html#12.3-1">all of 12.3</a><a href="index.html#12.3-5">name the areas</a></p>
+   </div>
+   <div>
+    <h3>Rent seeking</h3>
+    <p class="one">If people compete to <b>get</b> a monopoly, they spend away all of its profit.</p>
+    <ul>
+     <li><b>Rent seeking</b> means spending resources to get a monopoly: buying one, or lobbying for a licence or law that creates one.</li>
+     <li>Rent seekers keep spending until the cost equals the monopoly's economic profit, so profit ends up at zero.</li>
+     <li>That cost is a fixed cost: it raises ATC, not MC.</li>
+    </ul>
+    <div class="key">Social cost of monopoly = <b>deadweight loss + the monopoly's producer surplus</b>.</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="topic" id="pd">
+  <div class="txt">
+   <h3>Price discrimination</h3>
+   <p class="one">Charging different prices for the same thing, <b>not</b> because of cost differences. It turns consumer surplus into profit.</p>
+   <ul>
+    <li>A firm needs two things:
+     <ul><li>a way to <b>tell buyers apart</b> by how much they'll pay, and</li>
+     <li>a way to stop <b>resale</b> from cheap buyers to others.</li></ul></li>
+    <li>It can discriminate <b>between groups</b> (student prices, locals pay less) or <b>between units</b> (bulk discounts).</li>
+    <li><b>Perfect price discrimination</b>: every unit sells for the most its buyer will pay.
+     <ul>
+      <li>MR curve = demand curve, so output is where <b>demand meets MC</b>, the <b>same as competition</b>.</li>
+      <li>The lowest price equals MC.</li>
+      <li>Consumer surplus = <b>0</b>. Deadweight loss = <b>0</b>.</li>
+     </ul></li>
+    <li>Imperfect discrimination is in between: more output than a single-price monopoly, less than competition.</li>
+    <li>Biggest deadweight loss of all: the <b>single-price monopoly</b>.</li>
+   </ul>
+   <div class="ex"><b>From the practice set</b> (Part 8, Figure 12.4.1). With perfect price discrimination the firm sells 60 tickets, not 30. The last ticket sells for $2, which is MC. In Figure 12.4.4, Prime's profit is ½ × ($10 − $2) × 16 million = $64 million, and consumer surplus is zero.</div>
+   <p class="prac">Practise: <a href="index.html#12.4-1">all of 12.4</a><a href="index.html#12.4-5">perfect discrimination graph</a></p>
+  </div>
+  <figure class="mini"><div class="fig"><svg data-mode="pd" role="img" aria-label="Under perfect price discrimination the whole area between demand and marginal cost becomes profit"></svg></div>
+   <figcaption>Perfect discrimination: 80 units, priced from $100 down to $20. All $3,200 of surplus becomes profit.</figcaption><button class="try" data-lab="pd">Compare in the lab</button></figure>
+ </div>
+
+ <div class="topic" id="regulate">
+  <div class="txt">
+   <h3>Regulating a monopoly</h3>
+   <p class="one">Make it charge marginal cost and it loses money. Make it charge average cost and it breaks even.</p>
+   <ul>
+    <li><b>Social interest theory</b>: regulation aims to remove deadweight loss.</li>
+    <li><b>Capture theory</b>: the firm "captures" the regulator, so regulation ends up maximizing the firm's profit.</li>
+   </ul>
+   <div class="scroll"><table>
+    <thead><tr><th>Rule</th><th>Price</th><th>What happens</th></tr></thead>
+    <tbody>
+     <tr><td>Marginal cost pricing</td><td>P = MC</td><td>Efficient, no deadweight loss, but the firm <b>loses money</b>, because ATC &gt; MC for a natural monopoly</td></tr>
+     <tr><td>Average cost pricing</td><td>P = ATC</td><td><b>Zero economic profit</b> and a small deadweight loss</td></tr>
+     <tr><td>Rate of return</td><td>Covers costs plus a set return</td><td>Managers have a reason to <b>inflate costs</b></td></tr>
+     <tr><td>Price cap</td><td>A price ceiling</td><td>The firm keeps any savings, so it has a reason to <b>cut costs</b></td></tr>
+    </tbody></table></div>
+   <div class="ex"><b>From the practice set</b> (Part 8, Figure 12.5.1, bottled water: fixed cost $80,000, MC 10¢). Unregulated, MR = MC at 450,000 bottles. Marginal cost pricing gives 10¢ and 900,000 bottles at a loss. Average cost pricing gives 20¢ and 800,000 bottles: $80,000 ÷ 800,000 + $0.10 = $0.20.</div>
+   <p class="prac">Practise: <a href="index.html#12.5-1">all of 12.5</a><a href="index.html#12.5-5">bottled water</a></p>
+  </div>
+  <figure class="mini"><div class="fig"><svg data-mode="natural" data-t="mc" role="img" aria-label="Marginal cost pricing of a natural monopoly gives efficient output but an economic loss"></svg></div>
+   <figcaption>Marginal cost pricing: 80 units at $20, but ATC is $31.25, a loss of $900. Compare the other rules in the lab.</figcaption><button class="try" data-lab="natural">Compare the rules</button></figure>
+ </div>
+</div></section>
+
+<section class="band chap" id="oligopoly"><div class="wrap">
+ <h2>Oligopoly</h2>
+ <p class="intro">Chapter 14, practice set Part 9. A few big firms behind barriers to entry. Each firm's best move depends on what the others do, so we use game theory.</p>
+
+ <div class="topic solo" id="olig-what">
+  <div class="cols2">
+   <div>
+    <h3>What an oligopoly is</h3>
+    <p class="one">Two features: <b>barriers to entry</b> and a <b>small number of firms</b>.</p>
+    <ul>
+     <li>Two firms is a <b>duopoly</b>.</li>
+     <li>Firms are <b>interdependent</b>: what one does changes the others' profits.</li>
+     <li>So they're tempted to team up. A <b>cartel</b> is a group of firms that agree to cut output, raise the price and make more profit. Cartels are illegal in Canada.</li>
+     <li>Products can be the same (cement) or different (cars).</li>
+     <li>Like monopolistic competition, each firm's MR curve sits below its demand curve.</li>
+     <li>Example: large airplanes, made by a few huge firms.</li>
+    </ul>
+    <div class="ex"><b>Spotting a natural duopoly</b> (Part 9, Figure 14.1.1). A taxi firm's lowest ATC is $11 at 80 rides a day. At $11, people want 160 rides, exactly enough for two firms. So it's a natural duopoly.</div>
+    <p class="prac">Practise: <a href="index.html#14.1-1">all of 14.1</a><a href="index.html#14.1-4">taxi graph</a></p>
+   </div>
+   <div>
+    <h3>The four market types</h3>
+    <div class="scroll"><table>
+     <thead><tr><th></th><th>Firms</th><th>Entry</th><th>Product</th></tr></thead>
+     <tbody>
+      <tr><td>Perfect competition</td><td>Many</td><td>Free</td><td>Identical</td></tr>
+      <tr><td>Monopolistic competition</td><td>Many</td><td>Free</td><td>Different</td></tr>
+      <tr><td>Oligopoly</td><td>Few</td><td>Barriers</td><td>Either</td></tr>
+      <tr><td>Monopoly</td><td>One</td><td>Blocked</td><td>No close substitutes</td></tr>
+     </tbody></table></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="topic solo" id="games">
+  <div>
+   <h3>Games</h3>
+   <div class="cols2">
+    <div>
+     <p class="one">A <b>Nash equilibrium</b>: each player makes their best move, given what the other is doing.</p>
+     <ul>
+      <li>Every game has <b>rules, strategies, payoffs and an outcome</b>.</li>
+      <li>A <b>dominant strategy</b> is best no matter what the other player does.</li>
+      <li><b>Prisoners' dilemma</b>: confessing is better for each prisoner whatever the other does, so <b>both confess</b>, even though both denying would be better for both.</li>
+     </ul>
+    </div>
+    <div>
+     <ul>
+      <li><b>Duopolists' dilemma</b>: two firms agree to charge a high price. Each wants to <b>cheat</b>, because the agreed price is above MC, so selling a bit more adds profit. Nash equilibrium: <b>both cheat</b>.</li>
+      <li>Advertising and R&amp;D games often work the same way.</li>
+      <li><b>Game of chicken</b> (who pays for R&amp;D): do it if the other won't, skip it if the other will. There are <b>two</b> Nash equilibria, each with one firm doing R&amp;D, and you can't tell which firm.</li>
+     </ul>
+    </div>
+   </div>
+   <div class="ex" style="max-width:none"><b>From the practice set</b> (Part 9, Table 14.2.2). For firm A, a low price beats a high price whatever B does ($2 &gt; −$10 and $20 &gt; $10). The same is true for B. So both go low and A makes $2. If they colluded on the high price, A would make $10.</div>
+   <p class="prac">Practise: <a href="index.html#14.2-1">all of 14.2</a><a href="index.html#14.2-5">prisoners</a><a href="index.html#14.2-6">payoff table</a></p>
+   <div class="game">
+    <div>
+     <div class="grp ui" style="margin-bottom:10px"><span>Try a game</span><button class="chip" data-g="duo">Duopolists' dilemma</button><button class="chip" data-g="pd">Prisoners' dilemma</button><button class="chip" data-g="chicken">Chicken (R&amp;D)</button></div>
+     <div class="scroll"><table class="pm ui" id="pm"></table></div>
+     <p class="ui" style="font-size:13.5px;color:var(--ink2);margin-top:8px">Type in any numbers to practise. <span class="pa">Blue</span> = the row player's best reply, <span class="pb">red</span> = the column player's. Gold = Nash equilibrium.</p>
+    </div>
+    <div class="out" id="pmout"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="topic solo" id="repeated">
+  <div class="cols2">
+   <div>
+    <h3>Repeated games</h3>
+    <p class="one">Played once, both cheat. Played over and over, cheaters can be punished, so firms can stick to the deal.</p>
+    <ul>
+     <li>When both keep the deal, it's a <b>cooperative equilibrium</b>.</li>
+     <li><b>Tit-for-tat</b>: copy what the other player did last round.</li>
+     <li><b>Trigger strategy</b>: cooperate until the other cheats once, then cheat forever.</li>
+     <li>Both only work in a <b>repeated</b> game. Punishing back and forth is a <b>price war</b>.</li>
+    </ul>
+    <div class="ex"><b>From the practice set</b> (Part 9, Table 14.3.1). Two gas bars both charging $1.15/litre each earn $550, more than the $200 each earns at $0.95. Played repeatedly, they settle on $1.15.</div>
+   </div>
+   <div>
+    <h3>Sequential games and contestable markets</h3>
+    <p class="one">The <b>threat</b> of new firms can keep prices down, even with one firm.</p>
+    <ul>
+     <li>In a sequential game players take turns, drawn as a <b>game tree</b> (for example, an entrant decides to enter, then the incumbent responds).</li>
+     <li>A <b>contestable market</b> has one or a few firms but <b>no barriers to entry</b>. Price is <b>lower</b> than the monopoly price, and output is <b>higher</b>.</li>
+     <li><b>Limit pricing</b>: the <b>highest price that still makes an entrant lose money</b>, so nobody enters.</li>
+    </ul>
+    <p class="prac">Practise: <a href="index.html#14.3-1">all of 14.3</a><a href="index.html#14.3-2">gas bars</a></p>
+   </div>
+  </div>
+ </div>
+
+ <div class="topic solo" id="anticombine">
+  <div class="cols2">
+   <div>
+    <h3>Canada's anti-combine law</h3>
+    <p class="one">It stops firms from acting like monopolies.</p>
+    <ul>
+     <li>Started in <b>1889</b>. Today it's the <b>Competition Act of 1986</b>.</li>
+     <li>The Act created the <b>Competition Bureau</b> (investigates) and the <b>Competition Tribunal</b>.</li>
+     <li><b>Criminal</b> cases go to the <b>courts</b>. <b>Noncriminal</b> cases go to the <b>Tribunal</b>, not Parliament.</li>
+     <li>It can serve the <b>public</b> (more total surplus) or <b>producers</b> (more profit). Most cases have served the public.</li>
+     <li>A <b>merger</b> is blocked if it would <b>prevent or substantially lessen competition</b>.</li>
+     <li><b>Resale price maintenance</b>: a manufacturer sets the price stores must sell at.</li>
+    </ul>
+    <p class="prac">Practise: <a href="index.html#14.4-1">all of 14.4</a></p>
+   </div>
+   <div>
+    <div class="scroll"><table>
+     <thead><tr><th>Criminal (courts)</th><th>Noncriminal (Tribunal)</th></tr></thead>
+     <tbody><tr><td>Price fixing<br>Bid-rigging<br>False or misleading advertising</td><td>Mergers<br>Abuse of a dominant position<br>Refusal to deal<br>Exclusive dealing</td></tr></tbody></table></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="cheat"><div class="wrap">
+ <h2>Formulas and traps</h2>
+ <div class="topic solo">
+  <div class="cols2">
+   <div class="scroll"><table>
+    <thead><tr><th>To find</th><th>Do this</th></tr></thead>
+    <tbody>
+     <tr><td>Shortage</td><td>Quantity demanded − quantity supplied, at the ceiling</td></tr>
+     <tr><td>Black-market price</td><td>Demand price at the quantity supplied</td></tr>
+     <tr><td>Unemployment</td><td>Hours supplied − hours demanded, at the minimum wage</td></tr>
+     <tr><td>Buyers' share of a tax</td><td>New buyers' price − old price</td></tr>
+     <tr><td>Tax revenue</td><td>Tax × new quantity</td></tr>
+     <tr><td>Deadweight loss</td><td>½ × gap between the curves × drop in quantity</td></tr>
+     <tr><td>Marginal revenue</td><td>Change in total revenue ÷ change in quantity</td></tr>
+     <tr><td>MR for P = a − bQ</td><td>MR = a − 2bQ</td></tr>
+     <tr><td>Monopoly output and price</td><td>MR = MC, then go up to demand</td></tr>
+     <tr><td>Profit</td><td>(P − ATC) × Q</td></tr>
+    </tbody></table></div>
+   <ul class="traps">
+    <li>A ceiling <b>above</b> equilibrium, or a floor <b>below</b> it, does nothing.</li>
+    <li>Closer to equilibrium = <b>smaller</b> deadweight loss.</li>
+    <li>Who gets charged the tax doesn't matter. Elasticity decides who pays.</li>
+    <li>Flat (perfectly elastic) demand: sellers pay the whole tax.</li>
+    <li>Quota: price ↑, MC ↓. Subsidy: price ↓, MC ↑.</li>
+    <li>Penalize sellers: price ↑. Penalize buyers: price ↓.</li>
+    <li>MR = 0 means unit elastic.</li>
+    <li>Perfect price discrimination: competitive output, zero consumer surplus, zero deadweight loss.</li>
+    <li>With rent seeking: social cost = deadweight loss + producer surplus.</li>
+    <li>MC pricing: loss. AC pricing: zero profit. Rate of return: inflated costs. Price cap: cost cutting.</li>
+    <li>Nash equilibrium ≠ the best outcome for both.</li>
+    <li>Tit-for-tat and trigger strategies need repeated games.</li>
+   </ul>
+  </div>
+ </div>
+ <footer><p style="margin-top:28px">Diagram numbers are made up for illustration; worked examples come from the practice sets. This is a study aid, not an official source. Check details against your textbook and notes. <a href="index.html">Back to the quiz</a>.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const f1 = v => { const r = Math.round(v * 100) / 100; return (Object.is(r, -0) ? 0 : r).toLocaleString("en-CA", {maximumFractionDigits: 2}); };
+const $$ = v => (v < 0 ? "−$" : "$") + f1(Math.abs(v));
+const area = p => Math.abs(p.reduce((s, [x, y], i) => { const [u, w] = p[(i + 1) % p.length]; return s + x * w - u * y; }, 0)) / 2;
+const D0 = q => 100 - q, S0 = q => 20 + q;
+const ln = (f, k, lab, dash, q0) => ({f, k, lab, dash, q0});
+const A = (k, pts) => ({k, pts});
+
+const M = {
+ ceiling: {name: "Rent ceiling", ch: 6, ax: ["Apartments", "Rent ($)"], sl: ["Rent ceiling", 25, 75, 40],
+  build(a) {
+   const lines = [ln(D0, "d", "D"), ln(S0, "s", "S"), {h: a, k: "pol", lab: "Ceiling"}];
+   if (a >= 60) return {lines, areas: [A("cs", [[0,100],[40,60],[0,60]]), A("ps", [[0,20],[40,60],[0,60]])], pts: [{q:40,p:60,g:1}],
+    read: [["Rent", $$(60)], ["Apartments rented", "40"], ["Shortage", "0"], ["Deadweight loss", "$0", "dwl"]],
+    note: `A ceiling of ${$$(a)} is above the $60 equilibrium rent, so it does not bind. The market clears as if it were not there.`};
+   const qs = a - 20, qd = 100 - a, bm = 100 - qs;
+   const cs = [[0,100],[qs,bm],[qs,a],[0,a]], ps = [[0,20],[qs,a],[0,a]], dw = [[qs,bm],[40,60],[qs,a]];
+   return {lines, areas: [A("cs", cs), A("ps", ps), A("dwl", dw)], pts: [{q:qs,p:a,g:1},{q:qd,p:a,g:1},{q:qs,p:bm,g:1},{q:40,p:60,eq:1}],
+    read: [["Apartments supplied", f1(qs)], ["Apartments demanded", f1(qd)], ["Shortage", f1(qd - qs)], ["Top black-market rent", $$(bm)],
+     ["Tenants' surplus", $$(area(cs)), "cs"], ["Landlords' surplus", $$(area(ps)), "ps"], ["Deadweight loss", $$(area(dw)), "dwl"]],
+    note: `Landlords offer only ${f1(qs)} apartments but tenants want ${f1(qd)}. The shortage of ${f1(qd - qs)} is rationed by search, queues or a black market, where the last apartment could rent for up to ${$$(bm)}.`};
+  }},
+ floor: {name: "Minimum wage", ch: 6, ax: ["Labour (hours)", "Wage ($/hr)"], sl: ["Minimum wage", 45, 95, 80],
+  build(a) {
+   const lines = [ln(D0, "d", "LD"), ln(S0, "s", "LS"), {h: a, k: "pol", lab: "Min. wage"}];
+   if (a <= 60) return {lines, areas: [A("cs", [[0,100],[40,60],[0,60]]), A("ps", [[0,20],[40,60],[0,60]])], pts: [{q:40,p:60,g:1}],
+    read: [["Wage", $$(60)], ["Hours employed", "40"], ["Unemployment", "0"], ["Deadweight loss", "$0", "dwl"]],
+    note: `A minimum wage of ${$$(a)} is below the $60 equilibrium wage, so it does not bind and creates no unemployment.`};
+   const qd = 100 - a, qs = a - 20, cs = [[0,100],[qd,a],[0,a]], ps = [[0,20],[qd,qd+20],[qd,a],[0,a]], dw = [[qd,a],[40,60],[qd,qd+20]];
+   return {lines, areas: [A("cs", cs), A("ps", ps), A("dwl", dw)], pts: [{q:qd,p:a,g:1},{q:qs,p:a,g:1},{q:qd,p:qd+20,g:1},{q:40,p:60,eq:1}],
+    read: [["Hours employed", f1(qd)], ["Hours offered", f1(qs)], ["Unemployment", f1(qs - qd)], ["Firms' surplus", $$(area(cs)), "cs"], ["Workers' surplus", $$(area(ps)), "ps"], ["Deadweight loss", $$(area(dw)), "dwl"]],
+    note: `Firms hire ${f1(qd)} hours but workers offer ${f1(qs)}, so ${f1(qs - qd)} hours are unemployed. At ${f1(qd)} hours the value of another hour to firms (${$$(a)}) is above its cost to workers (${$$(qd + 20)}).`};
+  }},
+ tax: {name: "Tax", ch: 6, ax: ["Quantity", "Price ($)"], sl: ["Tax per unit", 0, 40, 20], tg: ["Demand", [["0.4", "Elastic"], ["1", "Same slope"], ["2.5", "Inelastic"]], "1"],
+  build(a, t) {
+   const k = +t, D = q => 60 + k * (40 - q), Q = 40 - a / (1 + k), pb = 60 + k * a / (1 + k), ps = pb - a;
+   const cs = [[0,D(0)],[Q,pb],[0,pb]], rv = [[0,pb],[Q,pb],[Q,ps],[0,ps]], pr = [[0,20],[Q,ps],[0,ps]], dw = [[Q,pb],[40,60],[Q,ps]];
+   const bs = pb - 60, ss = 60 - ps;
+   return {lines: [ln(D, "d", "D"), ln(S0, "s", "S"), ln(q => 20 + a + q, "s", "S + tax", 1)], areas: [A("cs", cs), A("ps", pr), A("rev", rv), A("dwl", dw)],
+    pts: [{q:Q,p:pb,g:1},{q:Q,p:ps,g:1},{q:40,p:60,eq:1}],
+    read: [["Buyers pay", $$(pb)], ["Sellers keep", $$(ps)], ["Buyers' share", $$(bs)], ["Sellers' share", $$(ss)], ["Consumer surplus", $$(area(cs)), "cs"], ["Producer surplus", $$(area(pr)), "ps"], ["Tax revenue", $$(area(rv)), "rev"], ["Deadweight loss", $$(area(dw)), "dwl"]],
+    note: a === 0 ? "No tax: buyers pay and sellers keep the same $60." : k < 1 ? `Demand is the more elastic side, so buyers dodge most of the tax: sellers carry ${$$(ss)} of the ${$$(a)}.` : k > 1 ? `Demand is the less elastic side, so buyers carry most of the tax: ${$$(bs)} of the ${$$(a)}.` : `Demand and supply are equally steep, so the tax splits evenly: ${$$(bs)} each.`};
+  }},
+ quota: {name: "Quota", ch: 6, ax: ["Quantity", "Price ($)"], sl: ["Quota", 5, 45, 20],
+  build(a) {
+   const lines = [ln(D0, "d", "D = MSB"), ln(S0, "s", "S = MSC"), {v: a, k: "pol", lab: "Quota"}];
+   if (a >= 40) return {lines, areas: [], pts: [{q:40,p:60,g:1}], read: [["Price", "$60"], ["Quantity", "40"], ["Deadweight loss", "$0", "dwl"]], note: "A quota at or above the equilibrium quantity of 40 does not bind."};
+   const p = 100 - a, mc = 20 + a, cs = [[0,100],[a,p],[0,p]], ps = [[0,20],[a,mc],[a,p],[0,p]], dw = [[a,p],[40,60],[a,mc]];
+   return {lines, areas: [A("cs", cs), A("ps", ps), A("dwl", dw)], pts: [{q:a,p,g:1},{q:a,p:mc,g:1},{q:40,p:60,eq:1}],
+    read: [["Price", $$(p)], ["Marginal cost at quota", $$(mc)], ["MSB − MSC", $$(p - mc)], ["Consumer surplus", $$(area(cs)), "cs"], ["Producer surplus", $$(area(ps)), "ps"], ["Deadweight loss", $$(area(dw)), "dwl"]],
+    note: `Output is held at ${f1(a)}. The price rises to ${$$(p)} while marginal cost falls to ${$$(mc)}: buyers value another unit more than it costs to make, so the market underproduces.`};
+  }},
+ subsidy: {name: "Subsidy", ch: 6, ax: ["Quantity", "Price ($)"], sl: ["Subsidy per unit", 0, 40, 20],
+  build(a) {
+   const Q = 40 + a / 2, p = 60 - a / 2, r = 60 + a / 2, sb = [[0,r],[Q,r],[Q,p],[0,p]], dw = [[40,60],[Q,r],[Q,p]];
+   return {lines: [ln(D0, "d", "D = MSB"), ln(S0, "s", "S = MSC"), ln(q => 20 - a + q, "s", "S − subsidy", 1)], areas: [A("rev", sb), A("dwl", dw)],
+    pts: [{q:Q,p:r,g:1},{q:Q,p,g:1},{q:40,p:60,eq:1}],
+    read: [["Output", f1(Q)], ["Market price", $$(p)], ["Farmers receive (= MC)", $$(r)], ["Subsidy paid", $$(area(sb)), "rev"], ["Deadweight loss", $$(area(dw)), "dwl"]],
+    note: a === 0 ? "No subsidy: the market sits at its $60, 40-unit equilibrium." : `The price falls to ${$$(p)} but farmers get ${$$(r)} per unit, so they produce ${f1(Q)}. Marginal cost there is above marginal benefit: overproduction.`};
+  }},
+ illegal: {name: "Illegal good", ch: 6, ax: ["Quantity", "Price ($)"], sl: ["Penalty per unit", 0, 40, 20], tg: ["Penalty on", [["sell", "Sellers"], ["buy", "Buyers"], ["both", "Both"]], "sell"],
+  build(a, t) {
+   const sell = t !== "buy", buy = t !== "sell";
+   const lines = [ln(D0, "d", "D"), ln(S0, "s", "S")];
+   if (sell) lines.push(ln(q => 20 + a + q, "s", "S + penalty", 1));
+   if (buy) lines.push(ln(q => 100 - a - q, "d", "D − penalty", 1));
+   const Q = 40 - (sell && buy ? a : a / 2), P = 60 + (sell && !buy ? a / 2 : 0) - (buy && !sell ? a / 2 : 0);
+   return {lines, areas: [], pts: [{q:Q,p:P,g:1},{q:40,p:60,eq:1}],
+    read: [["Market price", $$(P)], ["Quantity", f1(Q)], ["Fall in quantity", f1(40 - Q)]].concat(buy ? [["Buyers' full cost", $$(P + a)]] : []),
+    note: t === "sell" ? `Penalties on sellers work like a tax on supply: the price rises to ${$$(P)} and quantity falls to ${f1(Q)}.` : t === "buy" ? `Penalties on buyers cut demand: the market price falls to ${$$(P)}, but each buyer's full cost is ${$$(P + a)}.` : `Equal penalties on both sides cut quantity the most and leave the price at $60. Whichever side faces the bigger penalty decides whether the price rises or falls.`};
+  }},
+ monopoly: {name: "Monopoly", ch: 12, ax: ["Quantity", "Price ($)"], sl: ["Marginal cost", 0, 60, 20],
+  build(a) {
+   const Qm = (100 - a) / 2, Pm = (100 + a) / 2, Qc = 100 - a, cs = [[0,100],[Qm,Pm],[0,Pm]], pf = [[0,Pm],[Qm,Pm],[Qm,a],[0,a]], dw = [[Qm,Pm],[Qc,a],[Qm,a]];
+   return {lines: [ln(D0, "d", "D"), ln(q => 100 - 2 * q, "d", "MR", 1), {h: a, k: "s", lab: "MC"}], areas: [A("cs", cs), A("rev", pf), A("dwl", dw)],
+    pts: [{q:Qm,p:Pm,g:1},{q:Qm,p:a,dot:1},{q:Qc,p:a,g:1}],
+    read: [["Monopoly output", f1(Qm)], ["Monopoly price", $$(Pm)], ["Competitive output", f1(Qc)], ["Competitive price", $$(a)], ["Consumer surplus", $$(area(cs)), "cs"], ["Monopoly profit", $$(area(pf)), "rev"], ["Deadweight loss", $$(area(dw)), "dwl"]],
+    note: `MR = MC at ${f1(Qm)} units, and demand says that quantity sells for ${$$(Pm)}. Competition would make ${f1(Qc)} at ${$$(a)}. The gold triangle is the trades the monopoly gives up.`};
+  }},
+ pd: {name: "Perfect price discrimination", ch: 12, ax: ["Quantity", "Price ($)"], sl: ["Marginal cost", 0, 60, 20],
+  build(a) {
+   const Qc = 100 - a, pf = [[0,100],[Qc,a],[0,a]];
+   return {lines: [ln(D0, "d", "D = MR"), {h: a, k: "s", lab: "MC"}], areas: [A("rev", pf)], pts: [{q:Qc,p:a,g:1}],
+    read: [["Output", f1(Qc)], ["Highest price", "$100"], ["Lowest price (= MC)", $$(a)], ["Consumer surplus", "$0", "cs"], ["Monopoly profit", $$(area(pf)), "rev"], ["Deadweight loss", "$0", "dwl"]],
+    note: `Each unit sells for the most its buyer will pay, so demand is the MR curve. Output is ${f1(Qc)}, the competitive quantity: efficient, but all surplus goes to the firm.`};
+  }},
+ natural: {name: "Natural monopoly", ch: 12, ax: ["Quantity", "Price ($)"], tg: ["Pricing rule", [["unreg", "Unregulated"], ["ac", "Average cost"], ["mc", "Marginal cost"]], "unreg"],
+  build(_, t) {
+   const atc = q => 20 + 900 / q, lines = [ln(D0, "d", "D"), {h: 20, k: "s", lab: "MC"}, ln(atc, "atc", "ATC", 0, 8.5)];
+   if (t === "unreg") {
+    lines.push(ln(q => 100 - 2 * q, "d", "MR", 1));
+    const pf = [[0,60],[40,60],[40,42.5],[0,42.5]], dw = [[40,60],[80,20],[40,20]];
+    return {lines, areas: [A("rev", pf), A("dwl", dw)], pts: [{q:40,p:60,g:1},{q:40,p:42.5,g:1}],
+     read: [["Output", "40"], ["Price", "$60"], ["ATC", "$42.5"], ["Economic profit", $$(area(pf)), "rev"], ["Deadweight loss", $$(area(dw)), "dwl"]],
+     note: "Left alone, the firm sets MR = MC: 40 units at $60, with economic profit and a large deadweight loss."};
+   }
+   if (t === "ac") {
+    const Q = 40 + Math.sqrt(700), P = 100 - Q, dw = [[Q,P],[80,20],[Q,20]];
+    return {lines, areas: [A("dwl", dw)], pts: [{q:Q,p:P,g:1}],
+     read: [["Output", f1(Q)], ["Price (= ATC)", $$(P)], ["Economic profit", "$0", "rev"], ["Deadweight loss", $$(area(dw)), "dwl"]],
+     note: "Price is set where demand cuts ATC. The firm breaks even, output is close to efficient, and a small deadweight loss remains."};
+   }
+   const ls = [[0,atc(80)],[80,atc(80)],[80,20],[0,20]];
+   return {lines, areas: [A("loss", ls)], pts: [{q:80,p:20,g:1},{q:80,p:atc(80),g:1}],
+    read: [["Output", "80"], ["Price (= MC)", "$20"], ["ATC", $$(atc(80))], ["Economic loss", $$(area(ls)), "loss"], ["Deadweight loss", "$0", "dwl"]],
+    note: "Price equals MC, so output is efficient. But ATC is above MC, so the firm loses money. A subsidy or a two-part price has to cover the loss."};
+  }}
+};
+
+const ns = "http://www.w3.org/2000/svg";
+let cid = 0;
+function draw(svg) {
+ const st = svg._st, W = svg.clientWidth, H = svg.clientHeight;
+ if (!W || !H) return;
+ const m = M[st.mode], g = m.build(st.a, st.t), mini = st.mini;
+ const L = mini ? 40 : 56, R = mini ? 74 : 92, T = 14, B = mini ? 26 : 40;
+ const X = q => L + q / 100 * (W - L - R), Y = p => H - B - p / 100 * (H - T - B);
+ const id = "c" + (++cid), pts = a => a.map(([q, p]) => X(q).toFixed(1) + "," + Y(p).toFixed(1)).join(" ");
+ let s = `<defs><clipPath id="${id}"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath></defs><g clip-path="url(#${id})">`;
+ for (const a of g.areas) s += `<polygon class="a-${a.k}" points="${pts(a.pts)}"/>`;
+ const labs = [];
+ for (const l of g.lines) {
+  if (l.h !== undefined) { s += `<line class="ln l-${l.k}" x1="${X(0)}" x2="${X(100)}" y1="${Y(l.h)}" y2="${Y(l.h)}"/>`; labs.push([X(100) + 6, Y(l.h) + 4, l.lab, l.k]); continue; }
+  if (l.v !== undefined) { s += `<line class="ln l-${l.k}" x1="${X(l.v)}" x2="${X(l.v)}" y1="${Y(0)}" y2="${Y(100)}"/>`; labs.push([X(l.v) + 6, T + 12, l.lab, l.k]); continue; }
+  const q0 = l.q0 || 0, P = [];
+  for (let i = 0; i <= 120; i++) { const q = q0 + (100 - q0) * i / 120; P.push([q, l.f(q)]); }
+  s += `<polyline class="ln l-${l.k}${l.dash ? " dash" : ""}" points="${pts(P)}"/>`;
+  const vis = P.filter(([, p]) => p >= 0 && p <= 100), e = vis[vis.length - 1];
+  if (e) labs.push([Math.min(X(e[0]) + 9, W - 4), Math.max(Y(e[1]) - 5, T + 12), l.lab, l.k]);
+ }
+ s += `</g><line class="ax" x1="${L}" x2="${W - R + 8}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${L}" x2="${L}" y1="${T - 6}" y2="${Y(0)}"/>`;
+ const qt = [], pt = [];
+ for (const p of g.pts) {
+  if (p.g) { s += `<line class="gd" x1="${X(p.q)}" x2="${X(p.q)}" y1="${Y(p.p)}" y2="${Y(0)}"/><line class="gd" x1="${L}" x2="${X(p.q)}" y1="${Y(p.p)}" y2="${Y(p.p)}"/>`; qt.push(p.q); pt.push(p.p); }
+  s += p.eq ? `<circle class="eq" cx="${X(p.q)}" cy="${Y(p.p)}" r="4.5"/>` : `<circle class="dot" cx="${X(p.q)}" cy="${Y(p.p)}" r="4.5"/>`;
+ }
+ let last = -99;
+ for (const q of [...new Set(qt.map(v => Math.round(v * 100) / 100))].sort((a, b) => a - b)) { if (X(q) - last < 30) continue; last = X(q); s += `<text x="${X(q)}" y="${Y(0) + 17}" text-anchor="middle">${f1(q)}</text>`; }
+ last = 1e9;
+ for (const p of [...new Set(pt.map(v => Math.round(v * 100) / 100))].sort((a, b) => a - b)) { if (last - Y(p) < 15) continue; last = Y(p); s += `<text x="${L - 6}" y="${Y(p) + 4}" text-anchor="end">$${f1(p)}</text>`; }
+ s += `<text x="${L - 6}" y="${Y(0) + 17}" text-anchor="end">0</text>`;
+ const used = [];
+ for (const [x, y, t, k] of labs) { let yy = y; while (used.some(([ux, uy]) => Math.abs(ux - x) < 60 && Math.abs(uy - yy) < 15)) yy += 15; used.push([x, yy]); s += `<text class="t-${k === "pol" ? "x" : k}" x="${x}" y="${yy}" font-weight="600">${t}</text>`; }
+ if (!mini) s += `<text class="axt" x="${W - 4}" y="${Y(0) + 34}" text-anchor="end">${m.ax[0]}</text><text class="axt" x="${L}" y="${T - 2}" text-anchor="start" dx="8">${m.ax[1]}</text>`;
+ svg.innerHTML = s;
+ if (st.onRead) st.onRead(g);
+}
+const ro = new ResizeObserver(es => es.forEach(e => draw(e.target)));
+function mount(svg, mode, mini, onRead) {
+ const m = M[mode];
+ svg._st = {mode, a: m.sl ? m.sl[3] : 0, t: svg.dataset.t || (m.tg ? m.tg[2] : ""), mini, onRead};
+ ro.observe(svg);
+}
+document.querySelectorAll("svg[data-mode]").forEach(s => mount(s, s.dataset.mode, true));
+
+/* the lab */
+const lab = $("#labfig"), amt = $("#amt");
+function setRead(g) {
+ $("#read").innerHTML = g.read.map(([l, v, k]) => `<div><i class="sw ${k || ""}"></i><span>${l}</span><b>${v}</b></div>`).join("");
+ $("#note").textContent = g.note;
+}
+function setMode(key) {
+ const m = M[key], st = lab._st;
+ st.mode = key; st.a = m.sl ? m.sl[3] : 0; st.t = m.tg ? m.tg[2] : "";
+ document.querySelectorAll("#chips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.m === key));
+ $("#sl").hidden = !m.sl; $("#tg").hidden = !m.tg;
+ if (m.sl) { $("#sllab").textContent = m.sl[0]; Object.assign(amt, {min: m.sl[1], max: m.sl[2], step: 1, value: m.sl[3]}); $("#slval").textContent = $$(m.sl[3]); }
+ if (m.tg) { $("#tglab").textContent = m.tg[0]; $("#seg").innerHTML = m.tg[1].map(([v, l]) => `<button data-v="${v}" aria-pressed="${v === st.t}">${l}</button>`).join(""); }
+ lab.setAttribute("aria-label", m.name + " diagram");
+ draw(lab);
+}
+const grps = document.querySelectorAll("#chips .grp");
+for (const [k, m] of Object.entries(M)) grps[m.ch === 6 ? 0 : 1].insertAdjacentHTML("beforeend", `<button class="chip" data-m="${k}">${m.name}</button>`);
+mount(lab, "tax", false, setRead);
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) setMode(b.dataset.m); });
+amt.addEventListener("input", () => { lab._st.a = +amt.value; $("#slval").textContent = $$(+amt.value); draw(lab); });
+$("#seg").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; lab._st.t = b.dataset.v; $("#seg").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(lab); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-lab]"); if (!b) return; setMode(b.dataset.lab); $("#lab").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+setMode("tax");
+
+/* payoff matrix */
+const G = {
+ duo: {r: "Firm A", c: "Firm B", s: ["Comply (high price)", "Cheat (low price)"], u: "economic profit, $ millions", p: [[[6,6],[-2,9]],[[9,-2],[1,1]]]},
+ pd: {r: "Prisoner 1", c: "Prisoner 2", s: ["Deny", "Confess"], u: "years in prison, written as negatives", p: [[[-1,-1],[-10,0]],[[0,-10],[-5,-5]]]},
+ chicken: {r: "Firm A", c: "Firm B", s: ["Do R&D", "Skip R&D"], u: "economic profit, $ millions", p: [[[2,2],[1,5]],[[5,1],[0,0]]]}
+};
+let game;
+function loadGame(k) {
+ game = JSON.parse(JSON.stringify(G[k]));
+ document.querySelectorAll("[data-g]").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === k));
+ const [s0, s1] = game.s, cell = (i, j) => `<td data-c="${i}${j}"><div class="cell"><input id="pa${i}${j}" type="number" step="any" class="pa" aria-label="${game.r} payoff if ${game.r} plays ${game.s[i]} and ${game.c} plays ${game.s[j]}" value="${game.p[i][j][0]}"><input id="pb${i}${j}" type="number" step="any" aria-label="${game.c} payoff in the same cell" value="${game.p[i][j][1]}"></div><small></small></td>`;
+ $("#pm").innerHTML = `<thead><tr><th></th><th class="pb">${game.c}: ${s0}</th><th class="pb">${game.c}: ${s1}</th></tr></thead><tbody>` +
+  [0, 1].map(i => `<tr><th class="pa">${game.r}: ${game.s[i]}</th>${cell(i, 0)}${cell(i, 1)}</tr>`).join("") + "</tbody>";
+ solve();
+}
+function solve() {
+ const P = [0, 1].map(i => [0, 1].map(j => [+$(`#pa${i}${j}`).value || 0, +$(`#pb${i}${j}`).value || 0]));
+ const s = game.s, r = game.r, c = game.c, out = [];
+ const brA = j => [0, 1].filter(i => P[i][j][0] === Math.max(P[0][j][0], P[1][j][0]));
+ const brB = i => [0, 1].filter(j => P[i][j][1] === Math.max(P[i][0][1], P[i][1][1]));
+ const nash = [], joint = Math.max(...P.flat().map(([a, b]) => a + b));
+ for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+  const td = $(`[data-c="${i}${j}"]`), isA = brA(j).includes(i), isB = brB(i).includes(j), n = isA && isB;
+  $(`#pa${i}${j}`).classList.toggle("ba", isA); $(`#pb${i}${j}`).classList.toggle("bb", isB);
+  td.classList.toggle("nash", n); if (n) nash.push([i, j]);
+  td.querySelector("small").textContent = [n ? "Nash equilibrium" : "", P[i][j][0] + P[i][j][1] === joint ? "best joint payoff" : ""].filter(Boolean).join(", ");
+ }
+ for (let j = 0; j < 2; j++) { const b = brA(j); out.push(`<p>If ${c} plays <b>${s[j]}</b>, ${r}'s best reply is <b>${b.map(i => s[i]).join(" or ")}</b> (${P[0][j][0]} vs ${P[1][j][0]}).</p>`); }
+ for (let i = 0; i < 2; i++) { const b = brB(i); out.push(`<p>If ${r} plays <b>${s[i]}</b>, ${c}'s best reply is <b>${b.map(j => s[j]).join(" or ")}</b> (${P[i][0][1]} vs ${P[i][1][1]}).</p>`); }
+ const domA = [0, 1].find(i => brA(0).includes(i) && brA(1).includes(i)), domB = [0, 1].find(j => brB(0).includes(j) && brB(1).includes(j));
+ out.push(`<p>${domA !== undefined ? `${r} has a dominant strategy: <b>${s[domA]}</b>.` : `${r} has no dominant strategy.`} ${domB !== undefined ? `${c} has a dominant strategy: <b>${s[domB]}</b>.` : `${c} has no dominant strategy.`}</p>`);
+ out.push(`<div class="key">${nash.length ? `<b>Nash equilibri${nash.length > 1 ? "a" : "um"}:</b> ` + nash.map(([i, j]) => `${r} ${s[i]}, ${c} ${s[j]} (${P[i][j][0]}, ${P[i][j][1]})`).join("; ") + "." : "No Nash equilibrium in pure strategies."}${nash.length > 1 ? " The game alone can't say which one happens." : ""}</div>`);
+ out.push(`<p style="color:var(--ink2);font-size:15px">Payoffs: ${game.u}. ${r}'s payoff comes first in each cell.</p>`);
+ $("#pmout").innerHTML = out.join("");
+}
+$("#pm").addEventListener("input", solve);
+document.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => loadGame(b.dataset.g)));
+loadGame("duo");
+}
+</script>
+</body>
+</html>
